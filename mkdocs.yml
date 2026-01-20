@@ -1,0 +1,7 @@
+site_name: Notas Musicais
+repo_url:
+repo_name: 
+  
+theme:
+  name: mkdocs
+  language: pt-BR
