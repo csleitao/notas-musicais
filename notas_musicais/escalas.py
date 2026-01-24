@@ -7,4 +7,7 @@ in various contexts.
 
 # create a function to sum values from a vector
 def sum_vector(v):
-    pass
+    soma = 0
+    for e in v:
+        soma += e
+    return soma
