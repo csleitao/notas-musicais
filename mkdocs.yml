@@ -1,7 +1,21 @@
 site_name: Notas Musicais
-repo_url:
-repo_name: 
-  
+repo_url: https://github.com/csleitao/notas-musicais
+repo_name: csleitao/notas-musicais
+# repo_uri: tree/main/docs
+
 theme:
-  name: mkdocs
-  language: pt-BR
+  name: material
+  language: en #pt-BR
+  logo: assets/logo.png
+  favicon: assets/logo.png
+
+markdown_extensions:
+  - attr_list
+  - pymdownx.tasklist
+  - pymdownx.mark
+  - pymdownx.emoji
+  - pymdownx.tilde
+  - pymdownx.highlight
+
+extra_css:
+  - stylesheets/extra.css
