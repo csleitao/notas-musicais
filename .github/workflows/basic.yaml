@@ -1,5 +1,5 @@
 name: Lint, Test and Deploy
-run-name: ${{ github.actor }} pushed a new version.
+#run-name: ${{ github.actor }} pushed a new version.
 on: [push]
 jobs:
   base-example:
@@ -7,9 +7,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - run: echo "Triggered by a ${{ github.event_name }} event."
-      - run: echo "Running on a ${{ runner.os }} server hosted by GitHub!"
-      - run: echo "Branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
+      #- run: echo "Triggered by a ${{ github.event_name }} event."
+      #- run: echo "Running on a ${{ runner.os }} server hosted by GitHub!"
+      #- run: echo "Branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
 
       - name: Check out repository code
         uses: actions/checkout@v6
@@ -27,8 +27,10 @@ jobs:
       - name: Install the project
         run: uv sync --locked --all-extras --dev
 
+      - name: Linting with Ruff
+        run: uv run task lint
+
       - name: Run tests
         # For example, using `pytest`
-        run: uv run pytest tests
-
-      - run: echo "Job's status is ${{ job.status }}."
+        run: uv run task test
+      #- run: echo "Job's status is ${{ job.status }}."
